@@ -52,6 +52,35 @@ If login fails, refresh with `Ctrl+F5` and enter the credentials again without e
 
 ## Project Structure
 
+## Verantwoording grafisch ontwerp
+
+### Bestandsformaten en beeldbewerking
+
+De twee meegeleverde nieuwsfoto's worden als JPEG gebruikt. Dit formaat is geschikt voor foto's met veel kleuren en details en maakt de bestanden kleiner dan de oorspronkelijke PNG's. De exports gebruiken JPEG-kwaliteit 85 en behouden de resolutie van 1920 × 1080 pixels. De originele PNG-bestanden blijven beschikbaar als bronmateriaal.
+
+| Nieuwsfoto | Origineel (PNG) | Webversie (JPEG) | Besparing |
+| --- | ---: | ---: | ---: |
+| AutoTerWatere | 2.450.155 bytes | 288.478 bytes | 88,2% |
+| NaJarenDalen | 3.322.392 bytes | 369.417 bytes | 88,9% |
+
+Het logo, de zoek- en uploadiconen en de advertenties blijven PNG. PNG bewaart scherpe randen en tekst zonder compressieartefacten en ondersteunt transparantie. De terugpijl is een SVG in de CSS en blijft daardoor scherp bij schalen.
+
+De foto's worden in de interface met vaste beeldverhoudingen en `object-fit: cover` passend uitgesneden, zonder ze uit te rekken. Deze uitsnede gebeurt tijdens de weergave; de bronfoto blijft intact. Afgeronde hoeken verbinden de beelden visueel met de nieuwskaarten. Voor advertenties zijn afzonderlijke bestanden voor mobiel en desktop geïntegreerd.
+
+### Toegepaste ontwerptechnieken
+
+- **Visuele hiërarchie:** het hoofdartikel heeft een groter beeld en grotere titel dan de overige nieuwskaarten.
+- **Huisstijl en herhaling:** groen en goud keren terug in merknaam, koppen, knoppen en accenten. Kaarten delen dezelfde randen, afrondingen en schaduwen.
+- **Typografie:** Arial, verschillende tekstgroottes, vetgedrukte koppen en kleine categorielabels onderscheiden de soorten informatie.
+- **Witruimte en uitlijning:** CSS Grid, Flexbox en vaste tussenruimtes ordenen de inhoud en groeperen bijbehorende onderdelen.
+- **Vorm en inhoud:** nieuwskaarten, categorieën en meest gelezen artikelen ondersteunen het zoeken en scannen van nieuws. De begrensde artikelbreedte en ruime regelafstand ondersteunen langer lezen.
+- **Responsive ontwerp:** mediaqueries passen kolommen, lettergroottes en advertenties aan de schermbreedte aan.
+- **Visuele feedback:** hover- en focusstijlen maken interactieve elementen herkenbaar. De animatie van de donatiemelding wordt uitgeschakeld bij een voorkeur voor minder beweging.
+
+Deze verantwoording beschrijft de aanwezige implementatie. Voor een beoordeling van het volledige ontwerpproces kunnen ook eigen schetsen, ontwerpkeuzes en screenshots op mobiel en desktop worden toegevoegd.
+
+## Bestandsstructuur
+
 ```text
 index.html       News homepage
 pages/           Login, account, search, article, and editor pages

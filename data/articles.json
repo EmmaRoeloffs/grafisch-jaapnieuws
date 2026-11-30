@@ -8,7 +8,7 @@
         "category": "Regio Gouda",
         "label": "Vandaag",
         "tags": ["Gouda", "Regio", "Nieuws", "Ongeval", "Julianasluis"],
-        "image": "images/AutoTerWatere.png",
+        "image": "images/AutoTerWatere.jpg",
         "imageAlt": "Auto te water",
         "body": [
             "Bij de Julianasluis in Gouda is vanmorgen een auto in het water beland. Hulpdiensten hebben iemand uit het water gehaald en met spoed naar het ziekenhuis gebracht.",
@@ -25,7 +25,7 @@
         "category": "Nederland",
         "label": "Economie",
         "tags": ["Nederland", "Economie", "Nieuws", "Armoede", "Werk"],
-        "image": "images/NaJarenDalen.png",
+        "image": "images/NaJarenDalen.jpg",
         "imageAlt": "Werkende armen",
         "body": [
             "Het aantal werkende armen in Nederland is voor het eerst in jaren weer gestegen. Het gaat om mensen met een baan die toch moeite hebben om rond te komen en hun vaste lasten te betalen.",
