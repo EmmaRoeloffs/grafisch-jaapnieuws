@@ -5,6 +5,7 @@
     --auth-gray: #b3b3b3;
     --green: #4f8546;
     --green-action: #3f7f3b;
+    --green-active: #2f612c;
     --footer-green: #4c9445;
     --gold: #d8b33c;
     --text: #111;
@@ -345,7 +346,7 @@ site-footer {
     display: flex;
     gap: 8px;
     overflow-x: auto;
-    padding-top: 0;
+    padding-top: 6px;
     padding-bottom: 12px;
 }
 
@@ -1577,7 +1578,7 @@ site-footer {
     }
 
     .category-nav {
-        padding-top: 0;
+        padding-top: 6px;
         padding-bottom: 14px;
     }
 
@@ -1674,5 +1675,97 @@ site-footer {
     .create-header {
         grid-template-columns: auto minmax(0, 1fr) auto;
         align-items: start;
+    }
+}
+
+/* Shared feedback also covers links rendered later by JavaScript. */
+:where(a[href], button, input, textarea) {
+    transition: background-color 0.18s ease, border-color 0.18s ease,
+        color 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease,
+        transform 0.18s ease;
+}
+
+:where(a[href], button):not(:disabled):not([aria-disabled="true"]) {
+    cursor: pointer;
+}
+
+:where(a[href], button, input, textarea):focus-visible {
+    outline: 3px solid var(--green-action);
+    outline-offset: 4px;
+}
+
+@media (hover: hover) {
+    :root :is(a[href], button):not(:disabled):not([aria-disabled="true"]):hover {
+        color: var(--link-blue);
+        filter: none;
+    }
+
+    :is(a[href], button):hover :is(h2, span) {
+        color: inherit;
+    }
+
+    :is(.btn, .create-btn, .category-list button, .donation-button,
+        .donation-close):not(:disabled):hover {
+        background: var(--white);
+        border-color: var(--link-blue);
+    }
+
+    .back-btn:not(:disabled):hover::before {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M11 4.5 5 12l6 7.5' fill='none' stroke='%232f6bff' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
+    :is(.btn, .create-btn, .search-btn, .logout, .back-btn,
+        .category-nav a, .footer-links a, .category-list button,
+        .image-upload, .donation-button, .search-submit):not(:disabled):hover {
+        transform: translateY(-2px);
+        box-shadow: var(--small-shadow);
+    }
+
+    :is(.news-card, .result-card, .popular-item):hover {
+        transform: translateY(-3px);
+        border-color: var(--link-blue);
+        box-shadow: var(--shadow);
+    }
+
+    :is(.search-btn, .logout, .back-btn, .category-nav a,
+        .footer-links a, .image-upload, .search-submit):not(:disabled):hover {
+        background: var(--surface);
+        border-color: var(--link-blue);
+    }
+
+    :is(.forgot-password, .journalist-login, .back-home,
+        .comment-message a, .trending-list a):hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+:root :is(a[href], button):not(:disabled):not([aria-disabled="true"]):active {
+    filter: brightness(0.8);
+    transform: scale(0.98);
+}
+
+:root :is(.btn-primary, .create-btn, .category-list button, .back-btn):not(:disabled):active {
+    background: var(--green-active);
+    border-color: var(--green-active);
+    color: var(--white);
+    filter: none;
+}
+
+.back-btn:not(:disabled):active::before {
+    filter: brightness(0) invert(1);
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(a[href], button, input, textarea) {
+        transition: none;
+    }
+
+    :root :is(a[href], button):not(:disabled):not([aria-disabled="true"]):is(:hover, :active) {
+        transform: none;
     }
 }

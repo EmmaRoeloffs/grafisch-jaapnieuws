@@ -69,13 +69,15 @@ De foto's worden in de interface met vaste beeldverhoudingen en `object-fit: cov
 
 ### Toegepaste ontwerptechnieken
 
+Alle links en knoppen geven feedback bij hover en indrukken. Bij hover wordt de tekst blauw (`#2F6BFF`); gevulde knoppen krijgen daarbij een witte achtergrond zodat de blauwe tekst leesbaar blijft. Knoppen komen bij hover 2 pixels omhoog; klikbare nieuwskaarten 3 pixels, met een blauwe rand en sterkere schaduw. Bij indrukken worden elementen licht verkleind. Primaire acties gebruiken de active-kleur `#2F612C`; overige elementen worden donkerder met een helderheidsfilter. Tekstlinks krijgen waar passend een onderstreping. Toetsenbordgebruikers zien een groene focusrand. Disabled-knoppen zijn uitgesloten van deze effecten. Hovereffecten gelden alleen voor apparaten die hover ondersteunen; bij een voorkeur voor minder beweging vervallen de transities en verplaatsingen.
+
 - **Visuele hiërarchie:** het hoofdartikel heeft een groter beeld en grotere titel dan de overige nieuwskaarten.
 - **Huisstijl en herhaling:** groen en goud keren terug in merknaam, koppen, knoppen en accenten. Kaarten delen dezelfde randen, afrondingen en schaduwen.
 - **Typografie:** Arial, verschillende tekstgroottes, vetgedrukte koppen en kleine categorielabels onderscheiden de soorten informatie.
 - **Witruimte en uitlijning:** CSS Grid, Flexbox en vaste tussenruimtes ordenen de inhoud en groeperen bijbehorende onderdelen.
 - **Vorm en inhoud:** nieuwskaarten, categorieën en meest gelezen artikelen ondersteunen het zoeken en scannen van nieuws. De begrensde artikelbreedte en ruime regelafstand ondersteunen langer lezen.
 - **Responsive ontwerp:** mediaqueries passen kolommen, lettergroottes en advertenties aan de schermbreedte aan.
-- **Visuele feedback:** hover- en focusstijlen maken interactieve elementen herkenbaar. De animatie van de donatiemelding wordt uitgeschakeld bij een voorkeur voor minder beweging.
+- **Visuele feedback:** hover- en focusstijlen maken interactieve elementen herkenbaar. Tijdens het indrukken krijgen primaire knoppen, de aanmaakknop, categorieknoppen in de editor en terugknoppen een donkergroene achtergrond (`#2F612C`) met witte tekst of een witte pijl. Deze active-kleur is donkerder dan het normale actiegroen (`#3F7F3B`), zodat de gebruiker direct feedback krijgt op het indrukken en de groene huisstijl behouden blijft. Uitgeschakelde knoppen krijgen deze active-stijl niet. De animatie van de donatiemelding wordt uitgeschakeld bij een voorkeur voor minder beweging.
 
 Deze verantwoording beschrijft de aanwezige implementatie. Voor een beoordeling van het volledige ontwerpproces kunnen ook eigen schetsen, ontwerpkeuzes en screenshots op mobiel en desktop worden toegevoegd.
 
